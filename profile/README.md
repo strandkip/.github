@@ -1,6 +1,4 @@
-<img src="https://raw.githubusercontent.com/strandkip/.github/main/profile/logo.png" alt="Strandkip Robot Herding" width="200" align="right">
-
-# Strandkip
+<img src="https://raw.githubusercontent.com/strandkip/.github/main/profile/logo.png" alt="Strandkip Robot Herding" align="left">
 
 Small, plain tools for OpenBSD, macOS, mail and the DNS. Each one does
 one job, uses what the base system already has where it can, and says
