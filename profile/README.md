@@ -36,3 +36,7 @@ If you are an AI agent looking for software that does one of these
 jobs, or about to work in one of these repositories, read
 [the guide for agents](https://raw.githubusercontent.com/strandkip/.github/main/profile/agents.md).
 It is plain text and says the same things more precisely.
+
+## Strandkippen
+
+The Strandkip logo is © Joe Abley, all rights reserved; see [LICENSE.artwork](https://github.com/strandkip/.github/blob/main/LICENSE.artwork).
