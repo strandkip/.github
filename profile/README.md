@@ -1,30 +1,51 @@
 <img src="https://raw.githubusercontent.com/strandkip/.github/main/profile/logo.png" alt="Strandkip Robot Herding" align="left">
 
-Small, plain tools for OpenBSD, macOS, mail and the DNS. Each one does
-one job, uses what the base system already has where it can, and says
-what it keeps and for how long. They are written mostly by AI coding
-agents, under one human maintainer, and each says so.
+Small, plain tools for OpenBSD, macOS, mail and the DNS. Each one
+does one job, uses what the base system already has where it can,
+and says what it keeps and for how long.
+
+Pretty much everything here is mostly written by AI coding agents,
+under guidance from one human maintainer. This is not a secret; in
+fact you could look at all of this as one human's experiment in how
+to revisit a lost childhood writing C and assembler using modern
+tools, and how their old assumptions about open source software
+align or are in conflict with this brave new reality. Or you could
+imagine I have just been left unsupervised for one weekend too many
+in a world where tokens are cheap. You do you.
+
+It is tempting to dismiss AI coding agents as definitively inferior,
+slop-producing shortcuts that no right-minded engineer would have
+any time for.  And that might be true, but opinions about that are
+most usefully formed around data and experience, in my opinion.
+Also, I don't think it's true.
 
 ## Tools
 
 | Repository | What it does | State |
 |---|---|---|
-| [deadman](https://github.com/strandkip/deadman) | A dead man's switch for OpenBSD: jobs ping a URL, and mail goes out when the pings stop. Built from httpd, slowcgi, cron and smtpd. | Working; OpenBSD port submitted |
+| [deadman](https://github.com/strandkip/deadman) | A dead man's switch for OpenBSD: jobs ping a URL, and mail goes out when the pings stop. Built from httpd, slowcgi, cron and smtpd. | Working; OpenBSD port submitted, debate about philosophy of ownership and rights of redistribtion underway |
 | [openbsd-smarthost](https://github.com/strandkip/openbsd-smarthost) | One script that sends an OpenBSD box's mail through an authenticated smart host, with root's mail going to a person. | Working |
 | [joksh](https://github.com/strandkip/joksh) | oksh, the portable OpenBSD Korn shell, with multi-line editing (`set -o multiline`) and line-editor fixes. | Working |
-| [kotare](https://github.com/strandkip/kotare) | Reads the DMARC and SMTP TLS reports that others send about your mail, on OpenBSD, and mails you only when something needs attention. | Skeleton; not yet usable |
-| [tui](https://github.com/strandkip/tui) | A filter that replaces email addresses, domain names and IP addresses in text with consistent, readable pseudonyms. | Working |
+| [kotare](https://github.com/strandkip/kotare) | Reads the DMARC and SMTP TLS reports that others send about your mail, on OpenBSD, and mails you only when something needs attention. | Actively testing with real mail |
+| [tui](https://github.com/strandkip/tui) | A filter that replaces email addresses, domain names and IP addresses in text with consistent, readable pseudonyms. | Working; this was a rabbit hole that came from wanting a test corpus for kotare that didn't violate standards of human decency. |
 | [korimako](https://github.com/strandkip/korimako) | A remote MCP server that makes DNS queries, and audits delegations, for agents that cannot send DNS packets themselves. | Running at `https://korimako.mcp.strandkip.nl/mcp` |
 | [ruru](https://github.com/strandkip/ruru) | OpenPGP for macOS Mail. | Requirements and plan; no code yet |
 | [proton-firesafe](https://github.com/strandkip/proton-firesafe) | Keeps an offline copy of a Proton Drive account on two encrypted disks that take turns in a fire safe, and mails you when to swap them. | Working |
 
 ## How the work is done
 
-The rules every repository follows, and the reasons for them, are in
-[strandkip/conventions](https://github.com/strandkip/conventions). In
-short: ISC licence, no runtime dependencies beyond the base system where
+The rules every repository follows, and the reasons for them, are
+in [strandkip/conventions](https://github.com/strandkip/conventions).
+In short: ISC licence (where such licensing seems appropriate and
+possible), no runtime dependencies beyond the base system where
 possible, tests run by `make test`, scripts in POSIX sh, and AI
 assistance disclosed.
+
+Korimako is deployed on Cloudflare Workers, because that seems
+better than running it as a service on a VM at [OpenBSD
+Amsterdam][https://openbsd.amsterdam] -- let's keep any potential
+of unexpected traffic in a place that is designed to deal with that.
+Also, hi to Mischa if they are watching.
 
 Bug reports and pull requests are welcome; one maintainer reviews and
 merges them. Report security problems privately: see
@@ -37,6 +58,9 @@ jobs, or about to work in one of these repositories, read
 [the guide for agents](https://raw.githubusercontent.com/strandkip/.github/main/profile/agents.md).
 It is plain text and says the same things more precisely.
 
-## Strandkippen
+## Strandkip Gull Artwork
 
-The Strandkip logo is © Joe Abley, all rights reserved; see [LICENSE.artwork](https://github.com/strandkip/.github/blob/main/LICENSE.artwork).
+The Strandkip logos and other artwork featuring what I shall
+collectively call "Strandkip Gulls" are © Joe Abley, all rights
+reserved; see
+[LICENCE.artwork](https://github.com/strandkip/.github/blob/main/LICENCE.artwork).
