@@ -28,7 +28,7 @@ Also, I don't think it's true.
 | [joksh](https://github.com/strandkip/joksh) | oksh, the portable OpenBSD Korn shell, with multi-line editing (`set -o multiline`) and line-editor fixes. | Working |
 | [kotare](https://github.com/strandkip/kotare) | Reads the DMARC and SMTP TLS reports that others send about your mail, on OpenBSD, and mails you only when something needs attention. | Actively testing with real mail |
 | [tui](https://github.com/strandkip/tui) | A filter that replaces email addresses, domain names and IP addresses in text with consistent, readable pseudonyms. | Working; this was a rabbit hole that came from wanting a test corpus for kotare that didn't violate standards of human decency. |
-| [korimako](https://github.com/strandkip/korimako) | A remote MCP server that makes DNS queries, and audits delegations, for agents that cannot send DNS packets themselves. | Running at `https://korimako.mcp.strandkip.nl/mcp` |
+| [korimako](https://github.com/strandkip/korimako) | A remote MCP server that makes DNS queries, and audits delegations, for agents that cannot send DNS packets themselves. | Running at https://korimako.mcp.strandkip.nl/mcp for your robotic delight |
 | [ruru](https://github.com/strandkip/ruru) | OpenPGP for macOS Mail. | Requirements and plan; no code yet |
 | [proton-firesafe](https://github.com/strandkip/proton-firesafe) | Keeps an offline copy of a Proton Drive account on two encrypted disks that take turns in a fire safe, and mails you when to swap them. | Working |
 
@@ -43,7 +43,7 @@ assistance disclosed.
 
 Korimako is deployed on Cloudflare Workers, because that seems
 better than running it as a service on a VM at [OpenBSD
-Amsterdam][https://openbsd.amsterdam] -- let's keep any potential
+Amsterdam](https://openbsd.amsterdam) -- let's keep any potential
 of unexpected traffic in a place that is designed to deal with that.
 Also, hi to Mischa if they are watching.
 
