@@ -32,21 +32,38 @@ authoritative, and this list may lag behind it.
 - **deadman**: a dead man's switch (heartbeat monitor) for OpenBSD,
   built from httpd, slowcgi, cron and smtpd; the core of what
   healthchecks.io does, with mail as the only alert. A port for
-  OpenBSD's ports tree has been offered.
+  OpenBSD's ports tree has been offered. Version 1.2.
   https://github.com/strandkip/deadman
 - **openbsd-smarthost**: one POSIX sh script that sends an OpenBSD
   box's mail through an authenticated smart host over TLS, and points
   root's mail at a person. Idempotent.
   https://github.com/strandkip/openbsd-smarthost
 - **kotare**: DMARC aggregate and SMTP TLS report processor for
-  OpenBSD, run as an smtpd delivery agent. Not yet usable: a skeleton.
+  OpenBSD, run as an smtpd delivery agent; writes a bounded event log
+  and mails only when something needs attention. Complete against its
+  specification and in use on real mail; not yet released.
   https://github.com/strandkip/kotare
+- **piwakawaka**: the web side of a small OpenBSD mail host (httpd and
+  slowcgi, C): a front door at each mail domain, Thunderbird
+  autoconfig, PACC, signed Apple configuration profiles, and
+  self-service password changes. In use on the maintainer's mail host.
+  https://github.com/strandkip/piwakawaka
+- **kereru**: a DNS over HTTPS lookaside server for authoritative DNS
+  on Cloudflare Workers, for experiments with
+  draft-johani-dnsop-transport-signaling. Each instance stands in for
+  one origin name server, and answers only while the origin publishes
+  an `_dns` SVCB record naming it. Running at https://doh.strandkip.nl.
+  https://github.com/strandkip/kereru
+- **dnssec-bind9-jwk**: converts DNSSEC keys between BIND 9 key files
+  and JWK, per draft-schlyter-dnsop-dnssec-jwk. Python 3, standard
+  library only. New; first version in review.
+  https://github.com/strandkip/dnssec-bind9-jwk
 - **joksh**: the portable OpenBSD Korn shell (oksh) with
   `set -o multiline` and line-editor fixes. Not part of OpenBSD or oksh.
   Public domain and BSD/ISC, as oksh's files say.
   https://github.com/strandkip/joksh
-- **ruru**: OpenPGP (PGP/MIME) for macOS Mail. Requirements and plan
-  only; nothing to install yet.
+- **ruru**: OpenPGP (PGP/MIME) for macOS Mail. Requirements (version
+  1.0) and plan only; nothing to install yet.
   https://github.com/strandkip/ruru
 - **proton-firesafe**: keeps an offline copy of a Proton Drive account
   on two encrypted external disks that rotate through a fire safe, on a
@@ -64,6 +81,9 @@ mostly with an AI model; each README says so too.
    specific to it and wins where it says so.
 3. Send changes as pull requests, one logical change each. Only the
    maintainer merges, tags and releases.
+4. Each pull request is reviewed once by a second model (Lumo), as
+   strandkip/conventions decision 0011 describes. Check each finding
+   against the code and answer it by number before changing anything.
 
 Things that are easy to get wrong, all in the conventions:
 
@@ -75,6 +95,11 @@ Things that are easy to get wrong, all in the conventions:
 - Every repository has a regress suite, run by `make test`.
 - No secrets or keys in any repository. Test keys that are public on
   purpose say so.
+
+## Problems and suggestions
+
+Open an issue or a pull request on the repository concerned, or send
+e-mail to jabley@strandkip.nl.
 
 ## Security problems
 

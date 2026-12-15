@@ -15,7 +15,7 @@ in a world where tokens are cheap. You do you.
 
 It is tempting to dismiss AI coding agents as definitively inferior,
 slop-producing shortcuts that no right-minded engineer would have
-any time for.  And that might be true, but opinions about that are
+any time for. And that might be true, but opinions about that are
 most usefully formed around data and experience, in my opinion.
 Also, I don't think it's true.
 
@@ -23,14 +23,20 @@ Also, I don't think it's true.
 
 | Repository | What it does | State |
 |---|---|---|
-| [deadman](https://github.com/strandkip/deadman) | A dead man's switch for OpenBSD: jobs ping a URL, and mail goes out when the pings stop. Built from httpd, slowcgi, cron and smtpd. | Working; OpenBSD port submitted, debate about philosophy of ownership and rights of redistribtion underway |
+| [deadman](https://github.com/strandkip/deadman) | A dead man's switch for OpenBSD: jobs ping a URL, and mail goes out when the pings stop. Built from httpd, slowcgi, cron and smtpd. | Working, at 1.2; OpenBSD port submitted, debate about philosophy of ownership and rights of redistribution underway |
 | [openbsd-smarthost](https://github.com/strandkip/openbsd-smarthost) | One script that sends an OpenBSD box's mail through an authenticated smart host, with root's mail going to a person. | Working |
 | [joksh](https://github.com/strandkip/joksh) | oksh, the portable OpenBSD Korn shell, with multi-line editing (`set -o multiline`) and line-editor fixes. | Working |
-| [kotare](https://github.com/strandkip/kotare) | Reads the DMARC and SMTP TLS reports that others send about your mail, on OpenBSD, and mails you only when something needs attention. | Actively testing with real mail |
-| [tui](https://github.com/strandkip/tui) | A filter that replaces email addresses, domain names and IP addresses in text with consistent, readable pseudonyms. | Working; this was a rabbit hole that came from wanting a test corpus for kotare that didn't violate standards of human decency. |
+| [kotare](https://github.com/strandkip/kotare) | Reads the DMARC and SMTP TLS reports that others send about your mail, on OpenBSD, and mails you only when something needs attention. | Complete against its specification; in daily use on real mail, not yet released |
+| [tui](https://github.com/strandkip/tui) | A filter that replaces email addresses, domain names and IP addresses in text with consistent, readable pseudonyms. | Working, at 1.2; this was a rabbit hole that came from wanting a test corpus for kotare that didn't violate standards of human decency. |
+| [piwakawaka](https://github.com/strandkip/piwakawaka) | The web side of a small mail host, for people who don't know what IMAP is: a front door at each mail domain, account set-up for phones and mail programs, and changing your own password. | In daily use on my own mail host |
 | [korimako](https://github.com/strandkip/korimako) | A remote MCP server that makes DNS queries, and audits delegations, for agents that cannot send DNS packets themselves. | Running at https://korimako.mcp.strandkip.nl/mcp for your robotic delight |
+| [kereru](https://github.com/strandkip/kereru) | A DNS over HTTPS lookaside server for authoritative DNS, for experiments with [draft-johani-dnsop-transport-signaling](https://datatracker.ietf.org/doc/draft-johani-dnsop-transport-signaling/). | Running at https://doh.strandkip.nl, standing in for one test name server |
+| [dnssec-bind9-jwk](https://github.com/strandkip/dnssec-bind9-jwk) | Converts DNSSEC keys between BIND 9 key files and JWK, as [draft-schlyter-dnsop-dnssec-jwk](https://datatracker.ietf.org/doc/draft-schlyter-dnsop-dnssec-jwk/) describes. Small enough to paste into an e-mail, which is rather the point. | New; first version in review |
 | [ruru](https://github.com/strandkip/ruru) | OpenPGP for macOS Mail. | Requirements and plan; no code yet |
 | [proton-firesafe](https://github.com/strandkip/proton-firesafe) | Keeps an offline copy of a Proton Drive account on two encrypted disks that take turns in a fire safe, and mails you when to swap them. | Working |
+
+The web sites at [strandkip.nl](https://www.strandkip.nl/) are made
+here too, in the same way, though their sources are not public.
 
 ## How the work is done
 
@@ -41,14 +47,21 @@ possible), no runtime dependencies beyond the base system where
 possible, tests run by `make test`, scripts in POSIX sh, and AI
 assistance disclosed.
 
-Korimako is deployed on Cloudflare Workers, because that seems
-better than running it as a service on a VM at [OpenBSD
-Amsterdam](https://openbsd.amsterdam) -- let's keep any potential
-of unexpected traffic in a place that is designed to deal with that.
+Every pull request is also reviewed by a second model from a
+different vendor, briefed to be awkward, and the agent that wrote
+the change has to answer each finding before I merge it. The
+details, and the reasons, are in the conventions too.
+
+Korimako and kereru are deployed on Cloudflare Workers, because that
+seems better than running them as services on a VM at [OpenBSD
+Amsterdam](https://openbsd.amsterdam): let's keep any potential of
+unexpected traffic in a place that is designed to deal with that.
 Also, hi to Mischa if they are watching.
 
-Bug reports and pull requests are welcome; one maintainer reviews and
-merges them. Report security problems privately: see
+Bug reports, suggestions and pull requests are welcome: open an
+issue or a pull request on the repository concerned, or send e-mail
+to [jabley@strandkip.nl](mailto:jabley@strandkip.nl). One maintainer
+reviews and merges them. Report security problems privately: see
 [SECURITY.md](https://github.com/strandkip/.github/blob/main/SECURITY.md).
 
 ## For agents
