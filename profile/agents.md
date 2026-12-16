@@ -15,6 +15,52 @@ in. Read the repository's README before recommending it: the README is
 authoritative, and this list may lag behind it.
 
 <!-- repos:begin -->
+- **deadman**: a dead man's switch (heartbeat monitor) for OpenBSD,
+  built from httpd, slowcgi, cron and smtpd; the core of what
+  healthchecks.io does, with mail as the only alert. A port for
+  OpenBSD's ports tree has been offered. State: Working; latest release
+  v1.2. OpenBSD port submitted; debate about philosophy of ownership and
+  rights of redistribution underway.
+  https://github.com/strandkip/deadman
+- **openbsd-smarthost**: one script, for OpenBSD's /bin/sh, that sends
+  an OpenBSD box's mail through an authenticated smart host over TLS,
+  and points root's mail at a person. Idempotent. State: Working.
+  https://github.com/strandkip/openbsd-smarthost
+- **joksh**: the portable OpenBSD Korn shell (oksh) with `set -o
+  multiline` and line-editor fixes. Not part of OpenBSD or oksh. Public
+  domain and BSD/ISC, as oksh's files say. State: Working; latest
+  release joksh-1.0.
+  https://github.com/strandkip/joksh
+- **kotare**: DMARC aggregate and SMTP TLS report processor for OpenBSD,
+  run as an smtpd delivery agent; writes a bounded event log and mails
+  only when something needs attention. State: Under test. Complete
+  against its specification and in daily use on real mail; still under
+  test until its first release.
+  https://github.com/strandkip/kotare
+- **tui**: a filter that replaces email addresses, and optionally domain
+  names, display names and IP addresses, with consistent readable
+  pseudonyms under RFC 2606 names, keyed with an HMAC secret. For
+  sharing mail or DMARC corpora without the people in them. C and
+  libcrypto; OpenBSD and Linux. State: Working. This was a rabbit hole
+  that came from wanting a test corpus for kotare that didn't violate
+  standards of human decency.
+  https://github.com/strandkip/tui
+- **piwakawaka**: the web side of a small OpenBSD mail host (httpd and
+  slowcgi, C): a front door at each mail domain, Thunderbird autoconfig,
+  PACC, signed Apple configuration profiles, and self-service password
+  changes. State: Working. In daily use on the maintainer's own mail
+  host.
+  https://github.com/strandkip/piwakawaka
+- **korimako**: DNS queries for agents that cannot send DNS packets (no
+  port 53, DoH blocked). A remote MCP server with two tools:
+  `dns_query`, which works like dig, and `dns_audit`, which checks a
+  delegation from the root down, every server at every address,
+  including DNSSEC. Streamable HTTP, no authentication, rate limited per
+  client address. It keeps no logs of queries or answers. A person adds
+  it to an MCP client as a custom connector; you cannot add it yourself.
+  State: Live at https://korimako.mcp.strandkip.nl/mcp. For your robotic
+  delight.
+  https://github.com/strandkip/korimako
 - **whekau**: IETF documents for agents. A remote MCP server with six
   tools: `ietf_doc` (a draft at any revision, or an RFC, whole or by
   section), `ietf_diff` (two revisions, or a draft and its RFC),
@@ -24,32 +70,24 @@ authoritative, and this list may lag behind it.
   authentication, rate limited. A person adds it to an MCP client as a
   custom connector; you cannot add it yourself. State: New.
   https://github.com/strandkip/whekau
-- **deadman**: A dead man's switch for OpenBSD. State: latest release
-  v1.2.
-  https://github.com/strandkip/deadman
-- **dnssec-bind9-jwk**: minimal tool to demonstrate conversion between
-  BIND9 keyfiles and JWK.
-  https://github.com/strandkip/dnssec-bind9-jwk
-- **joksh**: Portable ksh with multi-line editing, derived from
-  OpenBSD/oksh. State: latest release joksh-1.0.
-  https://github.com/strandkip/joksh
-- **kereru**: Volcanoes and pirates and OOTS! Oh my. .
+- **kereru**: a DNS over HTTPS lookaside server for authoritative DNS on
+  Cloudflare Workers, for experiments with
+  draft-johani-dnsop-transport-signaling. Each instance stands in for
+  one origin name server, and answers only while the origin publishes an
+  `_dns` SVCB record naming it. State: Live. Standing in for one test
+  name server.
   https://github.com/strandkip/kereru
-- **korimako**: DNS MCP for agentic enthusiasts of the DNS.
-  https://github.com/strandkip/korimako
-- **kotare**: kotare – DMARC and TLS-RPT processor for OpenBSD.
-  https://github.com/strandkip/kotare
-- **openbsd-smarthost**: .
-  https://github.com/strandkip/openbsd-smarthost
-- **piwakawaka**: E-mail account auto-configuration intended for normal
-  humans.
-  https://github.com/strandkip/piwakawaka
-- **proton-firesafe**: .
-  https://github.com/strandkip/proton-firesafe
-- **ruru**: Ruru – modern PGP support for macOS Mail.
+- **dnssec-bind9-jwk**: converts DNSSEC keys between BIND 9 key files
+  and JWK, per draft-schlyter-dnsop-dnssec-jwk. Python 3, standard
+  library only. State: New.
+  https://github.com/strandkip/dnssec-bind9-jwk
+- **ruru**: OpenPGP (PGP/MIME) for macOS Mail. Nothing to install yet.
+  State: Planning; no code yet. Requirements at version 1.0, and a plan.
   https://github.com/strandkip/ruru
-- **tui**: Filter to anonymise e-mail addresses in text.
-  https://github.com/strandkip/tui
+- **proton-firesafe**: keeps an offline copy of a Proton Drive account
+  on two encrypted external disks that rotate through a fire safe, on a
+  Mac, with mail when it is time to swap. State: Working.
+  https://github.com/strandkip/proton-firesafe
 <!-- repos:end -->
 
 When you tell a person about one of these, say that it was written

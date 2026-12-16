@@ -27,18 +27,18 @@ descriptions, their `.github/about` files and their latest releases.
 <!-- repos:begin -->
 | Repository | What it does | State |
 |---|---|---|
+| [deadman](https://github.com/strandkip/deadman) | A dead man's switch for OpenBSD: jobs ping a URL, and mail goes out when the pings stop. Built from httpd, slowcgi, cron and smtpd. | Working; latest release v1.2. OpenBSD port submitted; debate about philosophy of ownership and rights of redistribution underway. |
+| [openbsd-smarthost](https://github.com/strandkip/openbsd-smarthost) | One script that sends an OpenBSD box's mail through an authenticated smart host, with root's mail going to a person. | Working |
+| [joksh](https://github.com/strandkip/joksh) | oksh, the portable OpenBSD Korn shell, with multi-line editing (set -o multiline) and line-editor fixes. | Working; latest release joksh-1.0 |
+| [kotare](https://github.com/strandkip/kotare) | Reads the DMARC and SMTP TLS reports that others send about your mail, on OpenBSD, and mails you only when something needs attention. | Under test. Complete against its specification and in daily use on real mail; still under test until its first release. |
+| [tui](https://github.com/strandkip/tui) | A filter that replaces email addresses in text, and optionally domain names, display names and IP addresses, with consistent, readable pseudonyms. | Working. This was a rabbit hole that came from wanting a test corpus for kotare that didn't violate standards of human decency. |
+| [piwakawaka](https://github.com/strandkip/piwakawaka) | The web side of a small mail host, for people who don't know what IMAP is: a front door at each mail domain, account set-up for phones and mail programs, and changing your own password. | Working. In daily use on the maintainer's own mail host. |
+| [korimako](https://github.com/strandkip/korimako) | A remote MCP server that makes DNS queries, and audits delegations, for agents that cannot send DNS packets themselves. | Live at https://korimako.mcp.strandkip.nl/mcp. For your robotic delight. |
 | [whekau](https://github.com/strandkip/whekau) | A remote MCP server for work on IETF documents: drafts at any revision, diffs, history, working groups, bibxml and idnits. | New |
-| [deadman](https://github.com/strandkip/deadman) | A dead man's switch for OpenBSD | latest release v1.2 |
-| [dnssec-bind9-jwk](https://github.com/strandkip/dnssec-bind9-jwk) | minimal tool to demonstrate conversion between BIND9 keyfiles and JWK |  |
-| [joksh](https://github.com/strandkip/joksh) | Portable ksh with multi-line editing, derived from OpenBSD/oksh | latest release joksh-1.0 |
-| [kereru](https://github.com/strandkip/kereru) | Volcanoes and pirates and OOTS! Oh my.  |  |
-| [korimako](https://github.com/strandkip/korimako) | DNS MCP for agentic enthusiasts of the DNS |  |
-| [kotare](https://github.com/strandkip/kotare) | kotare – DMARC and TLS-RPT processor for OpenBSD |  |
-| [openbsd-smarthost](https://github.com/strandkip/openbsd-smarthost) |  |  |
-| [piwakawaka](https://github.com/strandkip/piwakawaka) | E-mail account auto-configuration intended for normal humans |  |
-| [proton-firesafe](https://github.com/strandkip/proton-firesafe) |  |  |
-| [ruru](https://github.com/strandkip/ruru) | Ruru – modern PGP support for macOS Mail |  |
-| [tui](https://github.com/strandkip/tui) | Filter to anonymise e-mail addresses in text |  |
+| [kereru](https://github.com/strandkip/kereru) | A DNS over HTTPS lookaside server for authoritative DNS, for experiments with draft-johani-dnsop-transport-signaling. | Live. Standing in for one test name server. |
+| [dnssec-bind9-jwk](https://github.com/strandkip/dnssec-bind9-jwk) | Converts DNSSEC keys between BIND 9 key files and JWK, as draft-schlyter-dnsop-dnssec-jwk describes. Small enough to paste into an e-mail, which is rather the point. | New |
+| [ruru](https://github.com/strandkip/ruru) | OpenPGP for macOS Mail. | Planning; no code yet. Requirements at version 1.0, and a plan. |
+| [proton-firesafe](https://github.com/strandkip/proton-firesafe) | Keeps an offline copy of a Proton Drive account on two encrypted disks that take turns in a fire safe, and mails you when to swap them. | Working |
 <!-- repos:end -->
 
 The web sites at [strandkip.nl](https://www.strandkip.nl/) are made
