@@ -1,0 +1,107 @@
+#
+# Copyright (c) 2026 Joe Abley
+#
+# Permission to use, copy, modify, and distribute this software for any
+# purpose with or without fee is hereby granted, provided that the above
+# copyright notice and this permission notice appear in all copies.
+#
+# THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+# WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+# ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+# WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+# ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+# OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+#
+# Where any part of this software is not protected by copyright, the
+# author claims no rights in it, and anyone may use, copy, modify and
+# distribute it for any purpose without restriction. The disclaimer
+# above applies to it too.
+
+# Each night, copy every public repository's .github/about into its
+# GitHub description and topics, rebuild the lists in profile/README.md
+# and profile/agents.md, and open an issue on any repository that has
+# no .github/about. tools/profile, from strandkip/conventions' main,
+# does the work (conventions decision 0013).
+#
+# PROFILE_TOKEN is a fine-grained token owned by strandkip, for all
+# repositories, with Administration and Issues read and write and
+# Contents read: GITHUB_TOKEN cannot change another repository's
+# settings. Without it, the lists are still rebuilt.
+
+name: profile
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'profile/**'
+      - '.github/workflows/profile.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    env:
+      HAVE_TOKEN: ${{ secrets.PROFILE_TOKEN != '' && 'yes' || 'no' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: strandkip/conventions
+          path: conventions
+          persist-credentials: false
+
+      - name: Fetch
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+        run: conventions/tools/profile fetch strandkip "$RUNNER_TEMP/profile"
+
+      - name: Set descriptions and topics
+        if: ${{ env.HAVE_TOKEN == 'yes' }}
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: conventions/tools/profile sync strandkip "$RUNNER_TEMP/profile"
+
+      - name: Ask for missing about files
+        if: ${{ env.HAVE_TOKEN == 'yes' }}
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          title='Add .github/about'
+          conventions/tools/profile missing "$RUNNER_TEMP/profile" | while read -r name
+          do
+            open=$(gh api "repos/strandkip/$name/issues?state=open&per_page=100" \
+              --jq "[.[] | select(.title == \"$title\")] | length")
+            [ "$open" = 0 ] || continue
+            echo "asking $name for .github/about"
+            gh api "repos/strandkip/$name/issues" -f title="$title" \
+              -f body="This repository has no \`.github/about\`, so its GitHub description, its state topic and its entry on https://github.com/strandkip are not kept up to date. Add one, as the top of tools/profile in strandkip/conventions describes, and close this issue from the pull request that adds it." \
+              >/dev/null
+          done
+
+      - name: Rebuild the lists
+        run: |
+          d=$RUNNER_TEMP/profile
+          conventions/tools/profile render strandkip "$d" table profile/README.md >"$d/README.md"
+          conventions/tools/profile render strandkip "$d" agents profile/agents.md >"$d/agents.md"
+          cp "$d/README.md" profile/README.md
+          cp "$d/agents.md" profile/agents.md
+          if git diff --quiet
+          then
+            echo 'nothing changed'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'Bring the profile lists up to date' profile
+          git push

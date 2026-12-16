@@ -21,19 +21,24 @@ Also, I don't think it's true.
 
 ## Tools
 
+This list is made each night from the repositories themselves: their
+descriptions, their `.github/about` files and their latest releases.
+
+<!-- repos:begin -->
 | Repository | What it does | State |
 |---|---|---|
-| [deadman](https://github.com/strandkip/deadman) | A dead man's switch for OpenBSD: jobs ping a URL, and mail goes out when the pings stop. Built from httpd, slowcgi, cron and smtpd. | Working, at 1.2; OpenBSD port submitted, debate about philosophy of ownership and rights of redistribution underway |
+| [deadman](https://github.com/strandkip/deadman) | A dead man's switch for OpenBSD: jobs ping a URL, and mail goes out when the pings stop. Built from httpd, slowcgi, cron and smtpd. | Working; latest release v1.2. OpenBSD port submitted; debate about philosophy of ownership and rights of redistribution underway. |
 | [openbsd-smarthost](https://github.com/strandkip/openbsd-smarthost) | One script that sends an OpenBSD box's mail through an authenticated smart host, with root's mail going to a person. | Working |
-| [joksh](https://github.com/strandkip/joksh) | oksh, the portable OpenBSD Korn shell, with multi-line editing (`set -o multiline`) and line-editor fixes. | Working |
-| [kotare](https://github.com/strandkip/kotare) | Reads the DMARC and SMTP TLS reports that others send about your mail, on OpenBSD, and mails you only when something needs attention. | Complete against its specification; in daily use on real mail, not yet released |
-| [tui](https://github.com/strandkip/tui) | A filter that replaces email addresses, domain names and IP addresses in text with consistent, readable pseudonyms. | Working, at 1.2; this was a rabbit hole that came from wanting a test corpus for kotare that didn't violate standards of human decency. |
-| [piwakawaka](https://github.com/strandkip/piwakawaka) | The web side of a small mail host, for people who don't know what IMAP is: a front door at each mail domain, account set-up for phones and mail programs, and changing your own password. | In daily use on my own mail host |
-| [korimako](https://github.com/strandkip/korimako) | A remote MCP server that makes DNS queries, and audits delegations, for agents that cannot send DNS packets themselves. | Running at https://korimako.mcp.strandkip.nl/mcp for your robotic delight |
-| [kereru](https://github.com/strandkip/kereru) | A DNS over HTTPS lookaside server for authoritative DNS, for experiments with [draft-johani-dnsop-transport-signaling](https://datatracker.ietf.org/doc/draft-johani-dnsop-transport-signaling/). | Running at https://doh.strandkip.nl, standing in for one test name server |
-| [dnssec-bind9-jwk](https://github.com/strandkip/dnssec-bind9-jwk) | Converts DNSSEC keys between BIND 9 key files and JWK, as [draft-schlyter-dnsop-dnssec-jwk](https://datatracker.ietf.org/doc/draft-schlyter-dnsop-dnssec-jwk/) describes. Small enough to paste into an e-mail, which is rather the point. | New; first version in review |
-| [ruru](https://github.com/strandkip/ruru) | OpenPGP for macOS Mail. | Requirements and plan; no code yet |
+| [joksh](https://github.com/strandkip/joksh) | oksh, the portable OpenBSD Korn shell, with multi-line editing (set -o multiline) and line-editor fixes. | Working; latest release joksh-1.0 |
+| [kotare](https://github.com/strandkip/kotare) | Reads the DMARC and SMTP TLS reports that others send about your mail, on OpenBSD, and mails you only when something needs attention. | Under test. Complete against its specification and in daily use on real mail; still under test until its first release. |
+| [tui](https://github.com/strandkip/tui) | A filter that replaces email addresses in text, and optionally domain names, display names and IP addresses, with consistent, readable pseudonyms. | Working. This was a rabbit hole that came from wanting a test corpus for kotare that didn't violate standards of human decency. |
+| [piwakawaka](https://github.com/strandkip/piwakawaka) | The web side of a small mail host, for people who don't know what IMAP is: a front door at each mail domain, account set-up for phones and mail programs, and changing your own password. | Working. In daily use on the maintainer's own mail host. |
+| [korimako](https://github.com/strandkip/korimako) | A remote MCP server that makes DNS queries, and audits delegations, for agents that cannot send DNS packets themselves. | Live at https://korimako.mcp.strandkip.nl/mcp. For your robotic delight. |
+| [kereru](https://github.com/strandkip/kereru) | A DNS over HTTPS lookaside server for authoritative DNS, for experiments with draft-johani-dnsop-transport-signaling. | Live at https://doh.strandkip.nl. Standing in for one test name server. |
+| [dnssec-bind9-jwk](https://github.com/strandkip/dnssec-bind9-jwk) | Converts DNSSEC keys between BIND 9 key files and JWK, as draft-schlyter-dnsop-dnssec-jwk describes. Small enough to paste into an e-mail, which is rather the point. | New |
+| [ruru](https://github.com/strandkip/ruru) | OpenPGP for macOS Mail. | Planning; no code yet. Requirements at version 1.0, and a plan. |
 | [proton-firesafe](https://github.com/strandkip/proton-firesafe) | Keeps an offline copy of a Proton Drive account on two encrypted disks that take turns in a fire safe, and mails you when to swap them. | Working |
+<!-- repos:end -->
 
 The web sites at [strandkip.nl](https://www.strandkip.nl/) are made
 here too, in the same way, though their sources are not public.
