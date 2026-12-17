@@ -61,21 +61,24 @@ authoritative, and this list may lag behind it.
   State: Live at https://korimako.mcp.strandkip.nl/mcp. For your robotic
   delight.
   https://github.com/strandkip/korimako
-- **whekau**: IETF documents for agents. A remote MCP server with six
-  tools: `ietf_doc` (a draft at any revision, or an RFC, whole or by
-  section), `ietf_diff` (two revisions, or a draft and its RFC),
-  `ietf_history`, `ietf_group` (a working group and its documents),
-  `ietf_bibxml` (references for kramdown-rfc) and `ietf_nits` (idnits3,
-  on a draft in the archive or one passed in). Streamable HTTP, no
-  authentication, rate limited. A person adds it to an MCP client as a
-  custom connector; you cannot add it yourself. State: New.
+- **whekau**: IETF documents and IANA registries for agents. A remote
+  MCP server with eight tools: `ietf_doc` (a draft at any revision, or
+  an RFC, whole or by section), `ietf_diff` (two revisions, or a draft
+  and its RFC), `ietf_history`, `ietf_group` (a working group and its
+  documents), `ietf_bibxml` (references for kramdown-rfc), `ietf_nits`
+  (idnits3, on a draft in the archive or one passed in), and
+  `iana_search` and `iana_registry` (IANA's protocol registries, or the
+  records for a codepoint in one). Streamable HTTP, no authentication,
+  rate limited. A person adds it to an MCP client as a custom connector;
+  you cannot add it yourself. State: Live at
+  https://whekau.mcp.strandkip.nl/mcp.
   https://github.com/strandkip/whekau
 - **kereru**: a DNS over HTTPS lookaside server for authoritative DNS on
   Cloudflare Workers, for experiments with
   draft-johani-dnsop-transport-signaling. Each instance stands in for
   one origin name server, and answers only while the origin publishes an
-  `_dns` SVCB record naming it. State: Live. Standing in for one test
-  name server.
+  `_dns` SVCB record naming it. State: Live at https://doh.strandkip.nl.
+  Standing in for one test name server.
   https://github.com/strandkip/kereru
 - **dnssec-bind9-jwk**: converts DNSSEC keys between BIND 9 key files
   and JWK, per draft-schlyter-dnsop-dnssec-jwk. Python 3, standard
