@@ -62,16 +62,16 @@ authoritative, and this list may lag behind it.
   delight.
   https://github.com/strandkip/korimako
 - **whekau**: IETF documents and IANA registries for agents. A remote
-  MCP server with eight tools: `ietf_doc` (a draft at any revision, or
-  an RFC, whole or by section), `ietf_diff` (two revisions, or a draft
-  and its RFC), `ietf_history`, `ietf_group` (a working group and its
+  MCP server with nine tools: `ietf_doc` (a draft at any revision, or an
+  RFC, whole or by section), `ietf_diff` (two revisions, or a draft and
+  its RFC), `ietf_history`, `ietf_group` (a working group and its
   documents), `ietf_bibxml` (references for kramdown-rfc), `ietf_nits`
   (idnits3, on a draft in the archive or one passed in), and
   `iana_search` and `iana_registry` (IANA's protocol registries, or the
-  records for a codepoint in one). Streamable HTTP, no authentication,
-  rate limited. A person adds it to an MCP client as a custom connector;
-  you cannot add it yourself. State: Live at
-  https://whekau.mcp.strandkip.nl/mcp.
+  records for a codepoint in one), and `iana_tld` (a TLD's record in the
+  root zone database). Streamable HTTP, no authentication, rate limited.
+  A person adds it to an MCP client as a custom connector; you cannot
+  add it yourself. State: Live at https://whekau.mcp.strandkip.nl/mcp.
   https://github.com/strandkip/whekau
 - **kereru**: a DNS over HTTPS lookaside server for authoritative DNS on
   Cloudflare Workers, for experiments with
