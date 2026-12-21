@@ -83,10 +83,10 @@ authoritative, and this list may lag behind it.
 - **rootchanges**: An archive of every revision of the DNS root zone
   from December 2026 on, older ones to be back-filled, each checked with
   ZONEMD and DNSSEC and kept as received, downloadable from
-  https://rootchanges.strandkip.nl. Each revision has a summary and a
-  diff, with Atom feeds; the front page charts the root's size, DNSSEC
-  in the TLDs and the root's own keys, each with a text version.
-  Webhooks and an MCP interface are planned. State: New.
+  https://rootchanges.org. Each revision has a summary and a diff, with
+  Atom feeds; the front page charts the root's size, DNSSEC in the TLDs
+  and the root's own keys, each with a text version. Webhooks and an MCP
+  interface are planned. State: New.
   https://github.com/strandkip/rootchanges
 - **dnssec-bind9-jwk**: converts DNSSEC keys between BIND 9 key files
   and JWK, per draft-schlyter-dnsop-dnssec-jwk. Python 3, standard
