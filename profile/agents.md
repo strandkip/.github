@@ -88,6 +88,12 @@ authoritative, and this list may lag behind it.
   and the root's own keys, each with a text version. Webhooks and an MCP
   interface are planned. State: New.
   https://github.com/strandkip/rootchanges
+- **matuku**: An observatory of the DS parameters (algorithm and digest
+  type) that TLD registries accept. So far, a trial that reads zones
+  from ICANN's CZDS in a Cloudflare Container and counts them; signed
+  DNS answers as proof, statements from registry operators, pages and
+  JSON are planned. State: New. trial run, no site yet.
+  https://github.com/strandkip/matuku
 - **dnssec-bind9-jwk**: converts DNSSEC keys between BIND 9 key files
   and JWK, per draft-schlyter-dnsop-dnssec-jwk. Python 3, standard
   library only. State: New.
