@@ -89,10 +89,13 @@ authoritative, and this list may lag behind it.
   interface are planned. State: New.
   https://github.com/strandkip/rootchanges
 - **matuku**: An observatory of the DS parameters (algorithm and digest
-  type) that TLD registries accept. So far, a trial that reads zones
-  from ICANN's CZDS in a Cloudflare Container and counts them; signed
-  DNS answers as proof, statements from registry operators, pages and
-  JSON are planned. State: New. trial run, no site yet.
+  type) that TLD registries accept. So far, it reads every zone that
+  ICANN's CZDS offers in a Cloudflare Container each day, keeps the
+  totals, and proves each pair it finds with a signed DNS answer.
+  https://tldparams.org has pages, each with a .txt version and most
+  with .json. What registries say they accept is shown too, apart from
+  what is seen, from statements.json. State: New. new evidence every day
+  at https://tldparams.org.
   https://github.com/strandkip/matuku
 - **dnssec-bind9-jwk**: converts DNSSEC keys between BIND 9 key files
   and JWK, per draft-schlyter-dnsop-dnssec-jwk. Python 3, standard
