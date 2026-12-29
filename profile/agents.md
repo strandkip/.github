@@ -29,7 +29,7 @@ authoritative, and this list may lag behind it.
 - **joksh**: the portable OpenBSD Korn shell (oksh) with `set -o
   multiline` and line-editor fixes. Not part of OpenBSD or oksh. Public
   domain and BSD/ISC, as oksh's files say. State: Working; latest
-  release joksh-1.1.
+  release joksh-1.2.
   https://github.com/strandkip/joksh
 - **kotare**: DMARC aggregate and SMTP TLS report processor for OpenBSD,
   run as an smtpd delivery agent; writes a bounded event log and mails
@@ -52,14 +52,16 @@ authoritative, and this list may lag behind it.
   host.
   https://github.com/strandkip/piwakawaka
 - **korimako**: DNS queries for agents that cannot send DNS packets (no
-  port 53, DoH blocked). A remote MCP server with three tools:
+  port 53, DoH blocked). A remote MCP server with four tools:
   `dns_query`, which works like dig, `dns_query_many`, which looks up a
-  list of names in one call, and `dns_audit`, which checks a delegation
-  from the root down, every server at every address, including DNSSEC.
+  list of names in one call, `dns_audit`, which checks a delegation from
+  the root down, every server at every address, including DNSSEC, and
+  `dns_transfer`, which transfers a zone (AXFR), with TSIG if needed.
   Streamable HTTP, no authentication, rate limited per client address.
-  It keeps no logs of queries or answers. A person adds it to an MCP
-  client as a custom connector; you cannot add it yourself. State: Live
-  at https://korimako.mcp.strandkip.nl/mcp. For your robotic delight.
+  It keeps no queries, answers or TSIG secrets. A person adds it to an
+  MCP client as a custom connector; you cannot add it yourself. State:
+  Live at https://korimako.mcp.strandkip.nl/mcp. For your robotic
+  delight.
   https://github.com/strandkip/korimako
 - **whekau**: The IETF and IANA, for agents. A remote MCP server with
   twelve tools: `ietf_doc` (a draft at any revision, or an RFC, whole or
