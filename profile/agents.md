@@ -70,14 +70,22 @@ authoritative, and this list may lag behind it.
   revisions, or a draft and its RFC), `ietf_history`, `ietf_group` (a
   working group and its documents), `ietf_bibxml` (references for
   kramdown-rfc), `ietf_nits` (idnits3, on a draft in the archive or one
-  passed in), `ietf_mail` (a list's month, or a message, from the mail
-  archive; no full-text search yet), `iana_search` and `iana_registry`
-  (IANA's protocol registries, or the records for a codepoint in one),
-  and `iana_tld` (a TLD's record in the root zone database). Streamable
-  HTTP, no authentication, rate limited. A person adds it to an MCP
-  client as a custom connector; you cannot add it yourself. State: Live
-  at https://whekau.mcp.strandkip.nl/mcp.
+  passed in), `ietf_mail` (a list's month, a message, or a search by
+  subject, sender or text, from the mail archive), `iana_search` and
+  `iana_registry` (IANA's protocol registries, or the records for a
+  codepoint in one), and `iana_tld` (a TLD's record in the root zone
+  database). Streamable HTTP, no authentication, rate limited. A person
+  adds it to an MCP client as a custom connector; you cannot add it
+  yourself. State: Live at https://whekau.mcp.strandkip.nl/mcp.
   https://github.com/strandkip/whekau
+- **tieke**: DNS mailing lists, for agents. A remote MCP server with
+  three tools: `dns_mail_search` (messages by words, author and date),
+  `dns_mail_read` (a message, its thread, or a month) and
+  `dns_mail_lists` (what is held). Streamable HTTP, no authentication,
+  rate limited. A person adds it to an MCP client as a custom connector;
+  you cannot add it yourself. State: Live at
+  https://tieke.mcp.strandkip.nl/mcp.
+  https://github.com/strandkip/tieke
 - **kereru**: a DNS over HTTPS lookaside server for authoritative DNS on
   Cloudflare Workers, for experiments with
   draft-johani-dnsop-transport-signaling. Each instance stands in for
@@ -96,11 +104,12 @@ authoritative, and this list may lag behind it.
 - **matuku**: An observatory of the DS parameters (algorithm and digest
   type) that TLD registries accept. So far, it reads every zone that
   ICANN's CZDS offers in a Cloudflare Container each day, keeps the
-  totals, and proves each pair it finds with a signed DNS answer.
-  https://tldparams.org has pages, each with a .txt version and most
-  with .json. What registries say they accept is shown too, apart from
-  what is seen, from statements.json. State: New. new evidence every day
-  at https://tldparams.org.
+  totals, and proves each pair it finds with a signed DNS answer. It can
+  also look up single domains by name each day, listed in examples.json,
+  where it cannot read the zone. https://tldparams.org has pages, each
+  with a .txt version and most with .json. What registries say they
+  accept is shown too, apart from what is seen, from statements.json.
+  State: New. new evidence every day at https://tldparams.org.
   https://github.com/strandkip/matuku
 - **dnssec-bind9-jwk**: converts DNSSEC keys between BIND 9 key files
   and JWK, per draft-schlyter-dnsop-dnssec-jwk. Python 3, standard
