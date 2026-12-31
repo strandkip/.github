@@ -86,6 +86,12 @@ authoritative, and this list may lag behind it.
   you cannot add it yourself. State: Live at
   https://tieke.mcp.strandkip.nl/mcp.
   https://github.com/strandkip/tieke
+- **miromiro**: Draws the DNSSEC chain of trust for a name, and says
+  where it breaks. To check one, `curl -L -d name=example.org
+  https://whybogus.org/`, which answers in words, or in JSON with
+  `Accept: application/json`. Every check is kept and public. To ask the
+  DNS anything else, use korimako. State: Live at https://whybogus.org.
+  https://github.com/strandkip/miromiro
 - **kereru**: a DNS over HTTPS lookaside server for authoritative DNS on
   Cloudflare Workers, for experiments with
   draft-johani-dnsop-transport-signaling. Each instance stands in for
