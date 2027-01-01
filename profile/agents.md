@@ -63,6 +63,11 @@ authoritative, and this list may lag behind it.
   Live at https://korimako.mcp.strandkip.nl/mcp. For your robotic
   delight.
   https://github.com/strandkip/korimako
+- **bailiwick**: A drawing of a college whose buildings link to web
+  sites about the DNS. https://bailiwickcollege.org/llms.txt has the
+  same links in plain words. State: Live at
+  https://bailiwickcollege.org.
+  https://github.com/strandkip/bailiwick
 - **whekau**: The IETF and IANA, for agents. A remote MCP server with
   twelve tools: `ietf_doc` (a draft at any revision, or an RFC, whole or
   by section, or just its requirements), `ietf_errata` (an RFC's
